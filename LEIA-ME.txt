@@ -1,0 +1,81 @@
+KOSMOS 2027 · Academia pessoal · versão 2.0.0
+==============================================
+
+ATUALIZAR NO DEBIAN
+
+1. Na versão anterior, abra Backup e exporte seus dados em JSON.
+2. Extraia este ZIP inteiro em uma pasta nova. Mantenha juntos index.html,
+   assets, app.py e os demais arquivos. A edição 2.0 tem um novo servidor.
+3. Encerre o servidor anterior na porta 8765. Se ele foi iniciado em terminal,
+   use Ctrl+C naquele terminal. Fechar a aba do site não encerra o servidor.
+4. Dentro da pasta nova, execute:
+       python3 app.py
+   Abra http://127.0.0.1:8765 e atualize com Ctrl+Shift+R. Procure “KOSMOS / 2027”.
+5. Em Backup, restaure o JSON exportado e confira o histórico e o total de XP.
+   O novo banco kosmos.sqlite3 é criado nessa pasta. A pasta anterior pode
+   continuar guardada para voltar à versão anterior com seu backup original.
+
+Alternativa: com o servidor antigo encerrado, copie o seu kosmos.sqlite3
+para a pasta nova ANTES de iniciar o aplicativo. O servidor atualiza o
+esquema dessa cópia e lê o histórico anterior. Escolha uma forma de migração.
+Nas próximas inicializações, bash KOSMOS.sh também abre o navegador no Debian.
+
+EXPERIMENTAR SEM INSTALAR
+
+Extraia todo o ZIP e abra index.html no navegador. Os arquivos de assets
+precisam estar ao lado do HTML. A aplicação pode funcionar offline e salva
+neste navegador. O modo com Python também funciona offline e acrescenta
+persistência em SQLite, cópias datadas e proteção de gravação entre abas.
+Links para aulas externas exigem acesso à fonte. Nenhum conteúdo pago é
+incluído. O banco pessoal e o progresso atual não acompanham o pacote.
+O histórico acadêmico estático e o ponto de partida são os do KOSMOS anterior.
+
+PRIMEIRA SEMANA
+
+• Planejamento → ajuste os minutos por dia, a meta de horas e o foco dos
+  seis bimestres. A média da semana pode ser comparada à sua meta anual.
+• Biblioteca → escolha um dos seis módulos iniciais ou cadastre seus módulos
+  por lote. Guarde título, matéria, material, página/minuto, link e observação.
+  Se quiser, associe um pré-requisito. Atualize o marcador após estudar.
+• Central → informe o tempo real de hoje. Você pode trocar material, abrir
+  a atividade, concluir ou adiar um bloco. Adiar cria uma tarefa no próximo
+  dia disponível (em semana totalmente livre, em até sete dias). Tarefas
+  reagendadas pendentes continuam visíveis. Registre o tempo efetivamente
+  estudado em Registrar estudo. Marcar um bloco só atualiza o roteiro.
+• Vestibulares → cadastre uma prova e o placar. Em Correção, detalhe uma
+  questão ou classifique várias do mesmo tópico por números e intervalos.
+  Cada questão fica associada ao simulado. A nota da prova já inclui os
+  acertos seguros, com dúvida e no chute.
+• Correção → vincule material, questão original e questão diferente com
+  resposta de referência. O primeiro sucesso na original marca reteste em
+  três dias. Se houver uma questão diferente, ela ocupa o lugar da original
+  nesse reteste. Uma falha no reteste de transferência o traz de volta no
+  dia seguinte. O histórico conserva a tentativa e o enunciado usados.
+• Lista mista → retome questões detalhadas e o material atual. Questões
+  pendentes para o futuro respeitam a data de reteste. A escolha considera
+  o resultado autodeclarado, a matéria em estudo e a prioridade da banca.
+• Escrita → arquive discursivas, redações e explicações Feynman com
+  critério, devolutiva e reescritas. A comparação é pessoal. Rascunhos
+  ficam neste navegador e entram no backup completo ao guardar a versão.
+• Mnemosyne → selecione conceitos para exportar cartões TSV ao Anki. Use o
+  tipo Básico e confira a prévia das colunas ao importar. Conceitos sem
+  referência específica podem ser preparados em Domínio → Editar pergunta.
+  A opção de revisão exclusiva no Anki usa a cobertura marcada por você.
+• Balanço → veja a semana, compare originais e transferências e guarde uma
+  decisão. O relatório anual JSON inclui semanas e total de horas de 2027.
+  Os indicadores descrevem os registros inseridos e as autoavaliações.
+
+CÓPIAS E RECUPERAÇÃO
+
+Backup → Exportar backup grava um JSON completo para levar a outro local.
+O servidor cria uma cópia SQLite diária antes da primeira alteração do dia,
+ou com a primeira gravação se o banco ainda estiver vazio. Guarda até 30 dias
+com gravação na pasta backups. Em Backup → Consultar cópias, baixe o JSON
+de uma data e restaure-o. Uma cópia no mesmo disco não protege de falha
+física do disco. Guarde periodicamente um JSON fora dele.
+
+Se outra aba já tiver salvo um estado mais recente, o servidor conserva essa
+gravação e avisa a aba desatualizada. Exporte o JSON dessa aba se precisar
+guardar o trabalho local e recarregue para retomar o estado do servidor.
+O endereço do servidor é local ao computador. Não requer conta, API nem
+pacotes Python adicionais.
